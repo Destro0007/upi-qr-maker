@@ -4,6 +4,18 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'no
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 
+const NETWORK = [
+  ['🏦 IFSC code finder', 'https://destro0007.github.io/ifsc-code-finder/'],
+  ['📸 Exam photo &amp; signature resizer', 'https://exam-photo-resizer.pages.dev/'],
+  ['📈 Mutual fund NAV today', 'https://mf-nav-today.pages.dev/'],
+  ['📰 Daily current affairs PDF', 'https://daily-current-affairs-pdf.pages.dev/'],
+  ['🌫️ India AQI today', 'https://india-aqi-today.pages.dev/'],
+  ['🧾 UPI QR poster maker', 'https://upi-qr-maker.pages.dev/'],
+];
+// Sister sites (all free, same owner): footer links so visitors find the others.
+const networkHtml = (self) => '<b>More free tools:</b> ' + NETWORK.filter(([, u]) => !u.startsWith(self)).map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join(' · ');
+
+
 const root = new URL('..', import.meta.url).pathname;
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 const site = JSON.parse(rd('site.config.json'));
@@ -221,7 +233,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <main class="wrap">
 ${body}
 </main>
-<footer><div class="wrap">Free, private UPI QR poster maker for Indian shops and freelancers. Works with every UPI app. Your details stay on your phone.<br><a href="/">Home</a> · <a href="/guide/find-upi-id/">Find your UPI ID</a> · <a href="/guide/upi-qr-safety/">UPI QR safety tips</a> · <a href="/privacy/">Privacy</a> · <a href="${esc(site.repoUrl)}">Open source</a><br><small>UPI is a trademark of NPCI. This site is not affiliated with NPCI, any bank or any payment app.</small></div></footer>
+<footer><div class="wrap">Free, private UPI QR poster maker for Indian shops and freelancers. Works with every UPI app. Your details stay on your phone.<br><a href="/">Home</a> · <a href="/guide/find-upi-id/">Find your UPI ID</a> · <a href="/guide/upi-qr-safety/">UPI QR safety tips</a> · <a href="/privacy/">Privacy</a> · <a href="${esc(site.repoUrl)}">Open source</a><br>${networkHtml('https://upi-qr-maker')}<br><small>UPI is a trademark of NPCI. This site is not affiliated with NPCI, any bank or any payment app.</small></div></footer>
 ${scripts}</body></html>`;
 }
 

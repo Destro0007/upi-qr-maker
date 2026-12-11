@@ -1,0 +1,1 @@
+`qrcode.min.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 by Kazuhiko Arase (MIT license), minified with terser. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.

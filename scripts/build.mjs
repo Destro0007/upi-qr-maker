@@ -13,7 +13,7 @@ const NETWORK = [
   ['🧾 UPI QR poster maker', 'https://upi-qr-maker.pages.dev/'],
 ];
 // Sister sites (all free, same owner): footer links so visitors find the others.
-const networkHtml = (self) => '<b>More free tools:</b> ' + NETWORK.filter(([, u]) => !u.startsWith(self)).map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join(' · ');
+const networkHtml = (self) => '<b>📘 Exam &amp; job kits:</b> <a href=https://topmate.io/gulzar_ahmed14 rel=noopener>2027 exam planner, fresher resume kit, 90 AI prompts (from ₹49)</a><br><b>More free tools:</b> ' + NETWORK.filter(([, u]) => !u.startsWith(self)).map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join(' · ');
 
 
 const root = new URL('..', import.meta.url).pathname;
